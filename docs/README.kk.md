@@ -135,6 +135,8 @@ npx skills add retvil/capability-scout --skill capability-scout
 
 Немесе `skills/capability-scout/` жүйесін жоба скилл түбіріне көшіріңіз (`.agents/skills/`, `.claude/skills/` немесе `.opencode/skills/`).
 
+**Қосымша скиллдар:** capability-scout тәуелсіз - 4-қадам тізімдіктерден тікелей іздейді, сондықтан қосымшаның біреуі міндетті емес. Discovery-сіз бір репозиторийді ғана тексеру керек болса, [find-github-oss](https://github.com/retvil/find-github-oss) қатар ұстаңыз; [find-skills](https://github.com/vercel-labs/skills) кірістірілді іздеу қадамына енгізілді.
+
 ## 🤝 Contributing
 
 - Бugs / ұсыныстар: [GitHub Issues](https://github.com/retvil/capability-scout/issues)

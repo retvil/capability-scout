@@ -135,6 +135,8 @@ npx skills add retvil/capability-scout --skill capability-scout
 
 Oder `skills/capability-scout/` in die Skill-Root des Projekts kopieren (`.agents/skills/`, `.claude/skills/` oder `.opencode/skills/`).
 
+**Begleitskills:** capability-scout ist eigenständig - Schritt 4 durchsucht die Registries direkt, kein Begleitskill ist erforderlich. [find-github-oss](https://github.com/retvil/find-github-oss) daneben behalten für Einzel-Repo-Vetting ohne Discovery; [find-skills](https://github.com/vercel-labs/skills) wird durch den eingebauten Suchschritt ersetzt.
+
 ## 🤝 Mitwirkung
 
 - Bugs / Feature-Requests über [GitHub Issues](https://github.com/retvil/capability-scout/issues) melden

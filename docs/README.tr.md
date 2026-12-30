@@ -135,6 +135,8 @@ npx skills add retvil/capability-scout --skill capability-scout
 
 Veya `skills/capability-scout/` klasörünü projenin skill köküne kopyala (`.agents/skills/`, `.claude/skills/` veya `.opencode/skills/`).
 
+**Eşlikçi skill'ler:** capability-scout kendi kendine yeter - adım 4 registry'leri doğrudan arar, hiçbir eşlikçi gerekmez. Discovery'siz tekil repo denetimi için [find-github-oss](https://github.com/retvil/find-github-oss)'ü yanında tut; [find-skills](https://github.com/vercel-labs/skills) yerleşik arama adımıyla ikame edilir.
+
 ## 🤝 Katkıda Bulunma
 
 - Hata / özellik isteklerini [GitHub Issues](https://github.com/retvil/capability-scout/issues) üzerinden bildir

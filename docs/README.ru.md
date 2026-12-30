@@ -135,6 +135,8 @@ npx skills add retvil/capability-scout --skill capability-scout
 
 Или скопируйте `skills/capability-scout/` в корневой каталог скиллов вашего проекта (`.agents/skills/`, `.claude/skills/` или `.opencode/skills/`).
 
+**Смежные скиллы:** capability-scout автономен - Шаг 4 ищет в реестрах напрямую, поэтому ни один смежный не обязателен. Держи [find-github-oss](https://github.com/retvil/find-github-oss) рядом, если нужен vet одного репо без discovery; [find-skills](https://github.com/vercel-labs/skills) перекрыт встроенным шагом поиска.
+
 ## 🤝 Вклад
 
 - Сообщайте об ошибках / предлагайте фичи через [GitHub Issues](https://github.com/retvil/capability-scout/issues)

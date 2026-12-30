@@ -135,6 +135,8 @@ npx skills add retvil/capability-scout --skill capability-scout
 
 或把 `skills/capability-scout/` 复制到项目的 skill 根目录（`.agents/skills/`、`.claude/skills/` 或 `.opencode/skills/`）。
 
+**配套 skill:** capability-scout 是自包含的 - 步骤 4 直接搜索各 registry，无需任何配套。如果想在 discovery 之外单独 vet 一个仓库，可并装 [find-github-oss](https://github.com/retvil/find-github-oss)；[find-skills](https://github.com/vercel-labs/skills) 已被内置搜索步骤取代。
+
 ## 🤝 贡献
 
 - Bug / 功能请求：[GitHub Issues](https://github.com/retvil/capability-scout/issues)
