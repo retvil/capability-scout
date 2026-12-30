@@ -117,7 +117,15 @@ Per gap, one verdict:
 
 > HARD STOP is advisory in auto-approve clients; final enforcement belongs to the client's tool-permission layer.
 
-Install target: project level (`<project>/.agents/skills/<name>/`) by default; user level only when the user asks for it. Dedupe: skip if the destination directory already exists.
+Install targets by class - project level by default, user level only when the user asks, dedupe by skipping an existing destination directory:
+
+| Class | Target |
+|---|---|
+| Skill | `<project>/.agents/skills/<name>/` (copy the skill directory) |
+| MCP server | harness MCP config (OpenCode `opencode.jsonc`, Claude Code `.mcp.json`); the report shows the config edit |
+| Plugin | harness plugin config or its marketplace install command |
+
+Every class still gets a lock file entry: the lock records what scout installed, wherever it landed.
 
 ## Step 7: Record
 
@@ -131,7 +139,8 @@ Gap report table (always):
 |---|---|---|---|---|---|---|
 | 1 | need JWT auth patterns | skill | covered | local: python-pro | - | matched in inventory |
 | 2 | need Redis guidance | skill | install | github.com/owner/repo | MIT | vet green; propose -> approved |
-| 3 | need DB access tool | mcp | write-custom | - | - | no vetted server fits |
+| 3 | need DB access tool | mcp | write-custom | - | - | best candidate rejected: no-license |
+| 4 | need OCR for scanned PDFs | skill | nothing-fit | - | - | rejected: stale + bundled scripts (`stale`, `security`) |
 
 Install record (per install, appended to lock file):
 
@@ -143,7 +152,8 @@ Install record (per install, appended to lock file):
   "ref": "<commit-sha-or-tag>",
   "license": "MIT",
   "installed": "2026-12-30",
-  "purpose": "<capability it covers>"
+  "purpose": "<capability it covers>",
+  "origin": "install"
 }
 ```
 
@@ -155,8 +165,4 @@ Track approval outcomes in the lock file (`_scout_stats`). After 5 consecutive p
 
 - `references/sources.md` - registries, awesome-lists, search qualifiers per class.
 - `references/vetting.md` - full vetting checklist and rejection reasons.
-- `references/lock-format.md` - lock file schema and stats block.
-
-## Config (recap)
-
-Shipped defaults live in `config.json` next to this file. Project override: `<project>/.agents/scout.config.json` (partial keys OK). Precedence: project > skill config > built-in defaults.
+- `references/lock-format.md` - lock file schema and stats block. Shipped defaults live in `config.json` next to this file; project override: `<project>/.agents/scout.config.json` (partial keys OK, precedence project > skill config > built-in defaults).
