@@ -4,6 +4,18 @@
 
 **[🇬🇧 English](../CHANGELOG.md)** | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🔧 [0.1.1] - 2026-12-30
+
+### 🐛 Түзетілді
+
+- 📝 **pl/tr толық қайта аудармасы** - README мен CHANGELOG денелері аударылған тақырыптармен бірге ағылшынша еді; енді толық поляқ және түрік.
+- 🇯🇵 **ja FAQ түзетімі** - README.ja.md-дегі 2 U+FFFD алмастыру таңбасы алынды.
+- 🔗 **Сілтеме түзетімдері** - find-skills / find-github-oss 12 тілдің FAQ-інде сілтемеге айнды; docs/ switcher мен қатысты сілтемелер реттелді.
+
+### ✨ Қосылды
+
+- 🤝 **Қосымша скиллдар жазбасы** - барлық README-нің Install бөлімінде: find-skills кірістірілді іздеу қадамына енді; find-github-oss бір репозиторийді тексеруге қатар қалады.
+
 ## 🎉 [0.1.0] - 2026-12-30
 
 ### ✨ Қосылды

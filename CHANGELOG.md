@@ -4,6 +4,18 @@
 
 **[🇬🇧 English](CHANGELOG.md)** | [🇷🇺 Русский](docs/CHANGELOG.ru.md) | [🇺🇦 Українська](docs/CHANGELOG.uk.md) | [🇰🇿 Қазақша](docs/CHANGELOG.kk.md) | [🇩🇪 Deutsch](docs/CHANGELOG.de.md) | [🇫🇷 Français](docs/CHANGELOG.fr.md) | [🇪🇸 Español](docs/CHANGELOG.es.md) | [🇯🇵 日本語](docs/CHANGELOG.ja.md) | [🇵🇱 Polski](docs/CHANGELOG.pl.md) | [🇹🇷 Türkçe](docs/CHANGELOG.tr.md) | [🇨🇳 中文](docs/CHANGELOG.zh.md) | [🇹🇼 繁體中文](docs/CHANGELOG.zh-TW.md)
 
+## 🔧 [0.1.1] - 2026-12-30
+
+### 🐛 Fixed
+
+- 📝 **Full pl/tr retranslation** - README and CHANGELOG bodies were English with only headings translated; now complete Polish and Turkish.
+- 🇯🇵 **ja FAQ fix** - removed 2 U+FFFD replacement characters in README.ja.md.
+- 🔗 **Link fixes** - find-skills / find-github-oss linkified in the FAQ across all 12 languages; docs/ switcher and relative links resolved.
+
+### ✨ Added
+
+- 🤝 **Companion-skills note** in the Install section of all READMEs: find-skills is superseded by the built-in search step; find-github-oss stays alongside for single-repo vetting.
+
 ## 🎉 [0.1.0] - 2026-12-30
 
 ### ✨ Added

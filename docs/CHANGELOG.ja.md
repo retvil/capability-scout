@@ -4,6 +4,18 @@
 
 **[🇬🇧 English](../CHANGELOG.md)** | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🔧 [0.1.1] - 2026-12-30
+
+### 🐛 修正
+
+- 📝 **pl/tr の全面再翻訳** - README と CHANGELOG の本文が、見出しだけ翻訳された英語のままだった; 完全なポーランド語とトルコ語に。
+- 🇯🇵 **ja FAQ フィックス** - README.ja.md の U+FFFD 置換文字 2 個を削除。
+- 🔗 **リンク修正** - find-skills / find-github-oss を全 12 言語の FAQ でリンク化; docs/ のスイッチャーと相対リンクを解決。
+
+### ✨ 追加
+
+- 🤝 **併用スキールの注記** - 全 README の Install セクション: find-skills は組み込みの検索ステップで置き換えられる; find-github-oss は単一リポジトリ vet のために併置。
+
 ## 🎉 [0.1.0] - 2026-12-30
 
 ### ✨ 追加

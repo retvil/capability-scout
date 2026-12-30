@@ -4,6 +4,18 @@
 
 **[🇬🇧 English](../CHANGELOG.md)** | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🔧 [0.1.1] - 2026-12-30
+
+### 🐛 修正
+
+- 📝 **pl/tr 完整重譯** - README 和 CHANGELOG 正文此前只有標題被翻譯、正文仍是英文; 現為完整的波蘭語和土耳其語。
+- 🇯🇵 **ja FAQ 修正** - 移除 README.ja.md 中的 2 個 U+FFFD 取代字元。
+- 🔗 **連結修正** - find-skills / find-github-oss 在全部 12 種語言的 FAQ 中加連結; docs/ 切換器和相對連結已解決。
+
+### ✨ 新增
+
+- 🤝 **配套 skill 註記** - 所有 README 的 Install 部分: find-skills 被內建搜尋步驟取代; find-github-oss 保留用於單倉庫 vet。
+
 ## 🎉 [0.1.0] - 2026-12-30
 
 ### ✨ 新增

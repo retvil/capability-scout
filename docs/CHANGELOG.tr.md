@@ -4,6 +4,18 @@
 
 **[🇬🇧 English](../CHANGELOG.md)** | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🔧 [0.1.1] - 2026-12-30
+
+### 🐛 Düzeltildi
+
+- 📝 **Tam pl/tr yeniden çeviri** - README ve CHANGELOG gövdeleri yalnızca başlıkları çevrilen İngilizce idi; artık tam Lehçe ve Türkçe.
+- 🇯🇵 **ja FAQ düzeltmesi** - README.ja.md içindeki 2 U+FFFD yer tutucu karakter kaldırıldı.
+- 🔗 **Link düzeltmeleri** - find-skills / find-github-oss 12 dilin FAQ'ında linklendi; docs/ switcher ve göreli linkler çözüldü.
+
+### ✨ Eklendi
+
+- 🤝 **Eşlikçi skill notu** - tüm README'lerin Install bölümünde: find-skills yerleşik arama adımıyla ikame edildi; find-github-oss tekil repo vet'i için yanında kalır.
+
 ## 🎉 [0.1.0] - 2026-12-30
 
 ### ✨ Eklenenler
