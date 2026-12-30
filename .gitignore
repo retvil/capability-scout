@@ -1,0 +1,20 @@
+# Local tooling
+.agents/
+.claude/
+.opencode/
+skills-lock.json
+
+# Artifacts
+*.zip
+
+# Working reports subfolder (internal audit/plan docs)
+workspace-reports/
+
+# Standard
+node_modules/
+*.log
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc

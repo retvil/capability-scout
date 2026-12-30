@@ -1,0 +1,13 @@
+{
+  "install_mode": "propose",
+  "max_searches_per_capability": 2,
+  "license_allowlist": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSD-2-Clause"
+  ],
+  "activity_months": 12,
+  "security_read": "full",
+  "lock_file": ".agents/skills.lock.json"
+}
