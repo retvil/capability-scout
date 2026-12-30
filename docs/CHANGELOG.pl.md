@@ -6,14 +6,14 @@
 
 ## 🎉 [0.1.0] - 2026-12-30
 
-### ✨ Added
+### ✨ Dodano
 
-- 🧭 **Initial release** - capability-driven discovery of agent skills, MCP servers, and plugins for a task.
-- 🔍 **7-step workflow** - Extract, Inventory, Match, Search, Vet, Decide, Record, with a TL;DR up top.
-- 🧩 **Three-class router** - skill (knowledge), MCP (data access), plugin (harness behavior), each gap routed to the right registry channel.
-- 📦 **Local inventory dedupe** - project + user skill roots, equipped MCP tools, plugins scanned before any search; covered capabilities cost zero queries.
-- 🛡️ **Security read gate** - end-to-end review of instruction files and bundled scripts; reject reasons codes (`no-license`, `license`, `stale`, `archived`, `runtime`, `security`, `footprint`).
-- ⚙️ **`config.json` with install modes** - `auto` / `propose` / `manual`, search budget, license allowlist, activity window, security-read depth; project-level override with JSON validation on edit.
-- 📝 **Provenance lock file** - `.agents/skills.lock.json` with source, ref, license, date, purpose, and origin per install.
-- 📈 **Learning streak** - 5 consecutive accepted proposals in `propose` mode trigger a one-line switch-to-`auto` recommendation.
-- 🌍 **12 languages** - README and CHANGELOG translated: ru, uk, kk, de, fr, es, ja, pl, tr, zh, zh-TW.
+- 🧭 **Wydanie początkowe** - discovery umiejętności agenta, serwerów MCP i wtyczek napędzane możliwościami dla zadania.
+- 🔍 **Przepływ w 7 krokach** - Extract, Inventory, Match, Search, Vet, Decide, Record, z TL;DR na górze.
+- 🧩 **Router trzech klas** - skill (wiedza), MCP (dostęp do danych), plugin (zachowanie harnessa); każda luka kierowana do właściwego kanału rejestru.
+- 📦 **Deduplikacja lokalnego inwentarza** - korzenie umiejętności projekt + użytkownik, wyposażone narzędzia MCP, wtyczki skanowane przed każdym wyszukiwaniem; pokryte możliwości kosztują zero zapytań.
+- 🛡️ **Bramka przeglądu bezpieczeństwa** - end to end przegląd plików instrukcyjnych i dołączonych skryptów; kody powodów odrzucenia (`no-license`, `license`, `stale`, `archived`, `runtime`, `security`, `footprint`).
+- ⚙️ **`config.json` z trybami instalacji** - `auto` / `propose` / `manual`, budżet wyszukiwań, allowlist licencji, okno aktywności, głębokość przeglądu bezpieczeństwa; nadpisanie poziomu projektu z walidacją JSON przy edycji.
+- 📝 **Plik blokady pochodzenia** - `.agents/skills.lock.json` ze źródłem, ref, licencją, datą, przeznaczeniem i provenance dla każdej instalacji.
+- 📈 **Seria uczenia się** - 5 kolejnych zaakceptowanych propozycji w trybie `propose` wyzwala jednorzędkową rekomendację przełączenia na `auto`.
+- 🌍 **12 języków** - README i CHANGELOG przetłumaczone: ru, uk, kk, de, fr, es, ja, pl, tr, zh, zh-TW.

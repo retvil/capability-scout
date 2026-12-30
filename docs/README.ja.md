@@ -111,7 +111,7 @@
 ## ❓ FAQ
 
 **Q: [find-skills](https://github.com/vercel-labs/skills) / [find-github-oss](https://github.com/retvil/find-github-oss) と何が違うの？**
-A: それらは*候補*を見つける。Capability Scout はその周りに層を追加する: ��能力抽出、ローカルインベントリの重複排除、MCP/プラグインのルーティング、セキュリティ読取、インストールモード、出所記録。検索自体は同じレジストリに委譲する。
+A: それらは*候補*を見つける。Capability Scout はその周りに層を追加する: 能力抽出、ローカルインベントリの重複排除、MCP/プラグインのルーティング、セキュリティ読取、インストールモード、出所記録。検索自体は同じレジストリに委譲する。
 
 **Q: 承認ステップはオフにできる？**
 A: 可能 — `config.json` で `install_mode: "auto"` にする。検証は実行されるまま; 変わるのは承認ゲートだけ。`manual` はインストール自体を無効にする。

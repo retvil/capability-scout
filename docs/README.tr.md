@@ -2,23 +2,23 @@
 
 [![Release](https://img.shields.io/github/v/release/retvil/capability-scout?sort=date)](https://github.com/retvil/capability-scout/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-capability--scout-blue)](../skills/capability-scout/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
-**Agent skill that finds, vets, and installs the right skills, MCP servers, and plugins for a task - with local inventory dedupe, a security read of every candidate, and provenance recording.**
+**Bir görev için doğru skill'leri, MCP sunucularını ve eklentileri bulan, denetleyen ve kuran agent skill'i - yerel envanter tekilleştirme, her adayın güvenlik okuması ve provenance kaydı ile.**
 
 **[🇬🇧 English](../README.md)** | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Ne ne yapar
 
-- 🔍 **Capability extraction:** decomposes a task into 3-6 capability statements ("need to <verb> <object>"), not keywords - so search matches what the agent must *do*, not what it must *say*.
-- 📦 **Local inventory & dedupe:** scans project + user skill roots, equipped MCP tools, and plugins first. A capability already covered locally never costs a search.
-- 🧩 **Three tool classes, one router:** skills (knowledge/procedure), MCP servers (data/system access), plugins (harness behavior) - each gap is routed to the right channel.
-- 🛡️ **Security read:** every candidate's instruction files are read end to end and bundled scripts reviewed - a skill is an executable prompt-instruction, i.e. attack surface.
-- ⚙️ **Configurable install modes:** `auto` / `propose` / `manual` via `config.json`, with per-project override. Change it in natural language; the agent edits and JSON-validates.
-- 📝 **Provenance lock file:** every install recorded with source, ref (commit sha/tag), license, date, and the capability it covers - machine-readable, diff-friendly, reusable by the next run.
-- 📈 **Learning:** in `propose` mode, five consecutive accepted proposals trigger a one-line recommendation to switch to `auto`.
+- 🔍 **Capability extraction:** Görevi 3-6 capability ifadesine ("need to <verb> <object>") böler, anahtar kelimelere değil - böylece arama, agent'ın *söylemesi* gerekeni değil *yapması* gerekeni eşleştirir.
+- 📦 **Yerel envanter ve tekilleştirme:** Önce proje + kullanıcı skill köklerini, donatılmış MCP araçlarını ve eklentileri tarar. Yerel olarak zaten karşılanmış bir capability hiçbir zaman arama maliyeti üretmez.
+- 🧩 **Üç araç sınıfı, tek router:** Skill'ler (bilgi/prosedür), MCP sunucuları (veri/sistem erişimi), eklentiler (harness davranışı) - her boşluk doğru kanala yönlendirilir.
+- 🛡️ **Güvenlik okuması:** Her adayın talimat dosyaları baştan sona okunur ve paketlenmiş script'ler incelenir - bir skill çalıştırılabilir bir prompt-talimat dosyasıdır, yani saldırı yüzeyi.
+- ⚙️ **Yapılandırılabilir kurulum modları:** `config.json` üzerinden `auto` / `propose` / `manual`, proje bazlı geçersiz kılma ile. Doğal dille değiştir; agent düzenler ve JSON ile doğrular.
+- 📝 **Provenance lock file:** Her kurulum; kaynak, ref (commit sha/tag), lisans, tarih ve karşıladığı capability ile kaydedilir - makine-okunur, diff-dostu, sonraki çalıştırmada yeniden kullanılabilir.
+- 📈 **Öğrenme:** `propose` modunda art arda beş kabul edilen öneri, `auto`'ya geçiş için tek satırlık bir öneri tetikler.
 
 ## 🚀 Nasıl Kullanılır
 
-Install the skill, then ask your agent:
+Skill'i kur, sonra agent'ına sor:
 
 ```
 "Find skills/tools/plugins for building a RAG pipeline"
@@ -27,31 +27,31 @@ Install the skill, then ask your agent:
 "Scout tooling coverage for this project"
 ```
 
-The agent will:
-1. Extract capabilities from the task.
-2. Inventory local skills, MCP tools, and plugins.
-3. Match - covered capabilities are done, zero searches.
-4. Search gaps only; skills.sh, GitHub, MCP registries, marketplaces.
-5. Vet: license, activity, runtime, security read.
-6. Decide per `install_mode` (HARD STOP in `propose`).
-7. Record everything in the lock file + report.
+Agent şunları yapar:
+1. Görevden capability'leri çıkarır.
+2. Yerel skill'leri, MCP araçlarını ve eklentileri envantere alır.
+3. Eşleştirir - karşılanmış capability'ler bitti, sıfır arama.
+4. Yalnızca boşluklar için registry'leri arar (bütçeli).
+5. Denetler: lisans, aktivite, runtime, güvenlik okuması.
+6. `install_mode`'a göre karar verir (`propose`'ta HARD STOP).
+7. Her şeyi lock file + rapora kaydeder.
 
 ## 🗺️ Çalışma Akışı
 
-| Step | Name | What happens |
+| Adım | İsim | Ne olur |
 |---|---|---|
-| 0 | Config | load `config.json`, merge project override |
-| 1 | Extract | task -> 3-6 capability statements |
-| 2 | Inventory | project/user skill roots + MCP tools + plugins |
-| 3 | Match | capability -> installed tool (cheapest path wins) |
-| 4 | Search | gaps only; skills.sh, GitHub, MCP registries, marketplaces |
-| 5 | Vet | license / activity / runtime / security read |
-| 6 | Decide | use \| install (mode) \| write-custom \| nothing-fit |
-| 7 | Record | lock file append + gap report |
+| 0 | Yapılandırma | `config.json` yüklenir, proje geçersiz kılması birleştirilir |
+| 1 | Çıkarma | görev -> 3-6 capability ifadesi |
+| 2 | Envanter | proje/kullanıcı skill kökleri + MCP araçları + eklentiler |
+| 3 | Eşleştirme | capability -> kurulu araç (en ucuz yol kazanır) |
+| 4 | Arama | yalnızca boşluklar; skills.sh, GitHub, MCP registry'leri, marketplace'ler |
+| 5 | Denetim | lisans / aktivite / runtime / güvenlik okuması |
+| 6 | Karar | use \| install (mod) \| write-custom \| nothing-fit |
+| 7 | Kayıt | lock file'a ekleme + boşluk raporu |
 
 ## ⚙️ Konfigürasyon
 
-`skills/capability-scout/config.json` ships with the skill:
+`skills/capability-scout/config.json` skill ile birlikte gelir:
 
 ```json
 {
@@ -64,88 +64,88 @@ The agent will:
 }
 ```
 
-| Key | Default | Meaning |
+| Anahtar | Varsayılan | Anlam |
 |---|---|---|
-| `install_mode` | `propose` | `auto` = install after green vet; `propose` = report then wait; `manual` = report only |
-| `max_searches_per_capability` | `2` | search budget per gap |
-| `license_allowlist` | MIT/Apache/BSD | SPDX ids passing Gate 1 |
-| `activity_months` | `12` | max age of last commit |
-| `security_read` | `full` | `full` = line-level script review; `quick` = SKILL.md + listing |
-| `lock_file` | `.agents/skills.lock.json` | provenance record path |
+| `install_mode` | `propose` | `auto` = yeşil denetimden sonra kurulum; `propose` = raporla, sonra bekle; `manual` = yalnızca rapor |
+| `max_searches_per_capability` | `2` | boşluk başına arama bütçesi |
+| `license_allowlist` | MIT/Apache/BSD | Kapı 1'i geçen SPDX kimlikleri |
+| `activity_months` | `12` | son commit'in azami yaşı |
+| `security_read` | `full` | `full` = satır düzeyinde script incelemesi; `quick` = SKILL.md + liste |
+| `lock_file` | `.agents/skills.lock.json` | provenance kayıt yolu |
 
-**Change a value:** say it ("switch scout to auto") - the agent edits the JSON, validates with a parser, and confirms. **Per-project override:** `<project>/.agents/scout.config.json` (partial keys OK; project > skill > built-in defaults).
+**Değer değiştirme:** dille söyle ("scout'u auto'ya geçir") - agent JSON'u düzenler, parser ile doğrular ve onaylar. **Proje bazlı geçersiz kılma:** `<project>/.agents/scout.config.json` (kısmi anahtarlar OK; proje > skill > yerleşik varsayılanlar).
 
-## 🛡️ Kriterler
+## 🛡️ Denetim Kriterleri
 
-The agent **rejects** candidates with:
+Agent adayları şu durumlarda **reddeder**:
 
-- 🚫 No LICENSE file anywhere
-- 🚫 License outside the allowlist (GPL/AGPL/custom included)
-- 🚫 Archived repo
-- 🚫 Runtime mismatch (wrong stack, implied global installs)
-- 🚫 Security red flags: `curl | sh`, baked-in secrets, exfiltration URLs, safety-rule overrides, scripts deleting outside the skill dir
-- 🚫 Stale + bundled scripts
+- 🚫 Herhangi bir yerde LICENSE dosyası yok
+- 🚫 Allowlist dışındaki lisans (GPL/AGPL/özel dahil)
+- 🚫 Arşivlenmiş repo
+- 🚫 Runtime uyuşmazlığı (yanlış stack, global kurulum ima edenler)
+- 🚫 Güvenlik kırmızı bayrakları: `curl | sh`, içine gömülü sırlar, exfiltration URL'leri, güvenlik kuralı geçersiz kılma, skill dizini dışında silen script'ler
+- 🚫 Bayat + paketlenmiş script'ler
 
-The agent **inspects**:
+Agent **inceler**:
 
-- ✅ SKILL.md / manifest end to end (the security read)
-- ✅ Every bundled script, file by file
-- ✅ LICENSE file (not README badges)
-- ✅ Last commit + release cadence
-- ✅ MCP-specific: transport (local vs remote), secrets surface, tool-count bloat
+- ✅ SKILL.md / manifest baştan sona (güvenlik okuması)
+- ✅ Her paketlenmiş script, dosya dosya
+- ✅ LICENSE dosyası (README badge'leri değil)
+- ✅ Son commit + sürüm cadencesı
+- ✅ MCP'ye özgü: transport (yerel vs uzak), sırlar yüzeyi, araç sayısı şişmesi
 
-Full checklist: `skills/capability-scout/references/vetting.md`.
+Tam kontrol listesi: `skills/capability-scout/references/vetting.md`.
 
 ## 📤 Çıktı Formatı
 
-Gap report (always):
+Boşluk raporu (her zaman):
 
-| # | Capability | Class | Verdict | Source | License | Notes |
+| # | Capability | Sınıf | Karar | Kaynak | Lisans | Notlar |
 |---|---|---|---|---|---|---|
-| 1 | need JWT auth patterns | skill | covered | local: python-pro | - | matched in inventory |
-| 2 | need Redis guidance | skill | install | github.com/owner/repo | MIT | vet green; propose -> approved |
-| 3 | need DB access tool | mcp | write-custom | - | - | no vetted server fits |
+| 1 | need JWT auth patterns | skill | covered | local: python-pro | - | envanterde eşleşti |
+| 2 | need Redis guidance | skill | install | github.com/owner/repo | MIT | denetim yeşil; propose -> onaylandı |
+| 3 | need DB access tool | mcp | write-custom | - | - | hiçbir denetlenmiş sunucu uymadı |
 
-Plus an install record appended to the lock file: name, class, source, ref (commit sha/tag), license, date, purpose.
+Ayrıca lock file'a eklenen bir kurulum kaydı: ad, sınıf, kaynak, ref (commit sha/tag), lisans, tarih, amaç.
 
 ## ❓ Sıkça Sorulan Sorular
 
-**Q: How is this different from [find-skills](https://github.com/vercel-labs/skills) / [find-github-oss](https://github.com/retvil/find-github-oss)?**
-A: Those find *candidates*. Capability Scout adds the layers around them: capability extraction, local inventory dedupe, MCP/plugin routing, security read, install modes, and provenance. It delegates search to the same registries.
+**S: [find-skills](https://github.com/vercel-labs/skills) / [find-github-oss](https://github.com/retvil/find-github-oss)'den farkı ne?**
+C: Bunlar *adayları* bulur. Capability Scout etraflarına katmanlar ekler: capability çıkarımı, yerel envanter tekilleştirme, MCP/eklenti yönlendirme, güvenlik okuması, kurulum modları ve provenance. Aramayı aynı registry'lara devreder.
 
-**Q: Can I turn off the approval step?**
-A: Yes - `install_mode: "auto"` in `config.json`. Vet still runs; only the approval gate changes. `manual` disables installing entirely.
+**S: Onay adımını kapatabilir miyim?**
+C: Evet - `config.json` içinde `install_mode: "auto"`. Denetim yine çalışır; yalnızca onay kapısı değişir. `manual` kurulumu tamamen kapatır.
 
-**Q: Does the skill work offline?**
-A: No. Inventory and match are offline; search needs GitHub, skills.sh, and MCP registries.
+**S: Skill çevrimdışı çalışır mı?**
+C: Hayır. Envanter ve eşleştirme çevrimdışı; arama GitHub, skills.sh ve MCP registry'leri gerektirir.
 
-**Q: Can I customize the registries and catalogs?**
-A: Yes. Edit `skills/capability-scout/references/sources.md` (channels) and `config.json` (budget, license policy).
+**S: Registry'leri ve katalogları özelleştirebilir miyim?**
+C: Evet. `skills/capability-scout/references/sources.md` (kanallar) ve `config.json`'ı (bütçe, lisans politikası) düzenle.
 
-**Q: What if nothing fits?**
-A: Verdict `write-custom`: the agent proposes a custom skill/plugin scope, or `nothing-fit` when the gap is task-specific.
+**S: Hiçbiri uymazsa ne olur?**
+C: Karar `write-custom`: agent özel bir skill/eklenti kapsamı önerir; boşluk göreve özgüyse `nothing-fit`.
 
 ## 📥 Yükleme
 
-Local to your project (recommended):
+Projenizde yerel (önerilen):
 
 ```bash
 npx skills add retvil/capability-scout --skill capability-scout
 ```
 
-Or copy `skills/capability-scout/` into your project's skill root (`.agents/skills/`, `.claude/skills/`, or `.opencode/skills/`).
+Veya `skills/capability-scout/` klasörünü projenin skill köküne kopyala (`.agents/skills/`, `.claude/skills/` veya `.opencode/skills/`).
 
 ## 🤝 Katkıda Bulunma
 
-- Report bugs / feature requests via [GitHub Issues](https://github.com/retvil/capability-scout/issues)
-- Contribute translations to `docs/README.<lang>.md` and `docs/CHANGELOG.<lang>.md`
-- Suggest new registry channels or vetting gates
+- Hata / özellik isteklerini [GitHub Issues](https://github.com/retvil/capability-scout/issues) üzerinden bildir
+- Çevirileri `docs/README.<lang>.md` ve `docs/CHANGELOG.<lang>.md` dosyalarına katkıla
+- Yeni registry kanalları veya denetim kapıları öner
 
 ## 👤 Yazar & Destek
 
 **Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
 
-**Crypto:**
+**Kripto:**
 
 - ₿ BTC: `bc1qunld3rsp37qf5gg69aune50y0qqkd0eugg7j97`
 - 💎 TON: `UQDmvr4SKOxSION3Yky6aOgzAnCDXySPuAbG4EKJa5JUT7tC`

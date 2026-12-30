@@ -6,14 +6,14 @@
 
 ## 🎉 [0.1.0] - 2026-12-30
 
-### ✨ Added
+### ✨ Eklenenler
 
-- 🧭 **Initial release** - capability-driven discovery of agent skills, MCP servers, and plugins for a task.
-- 🔍 **7-step workflow** - Extract, Inventory, Match, Search, Vet, Decide, Record, with a TL;DR up top.
-- 🧩 **Three-class router** - skill (knowledge), MCP (data access), plugin (harness behavior), each gap routed to the right registry channel.
-- 📦 **Local inventory dedupe** - project + user skill roots, equipped MCP tools, plugins scanned before any search; covered capabilities cost zero queries.
-- 🛡️ **Security read gate** - end-to-end review of instruction files and bundled scripts; reject reasons codes (`no-license`, `license`, `stale`, `archived`, `runtime`, `security`, `footprint`).
-- ⚙️ **`config.json` with install modes** - `auto` / `propose` / `manual`, search budget, license allowlist, activity window, security-read depth; project-level override with JSON validation on edit.
-- 📝 **Provenance lock file** - `.agents/skills.lock.json` with source, ref, license, date, purpose, and origin per install.
-- 📈 **Learning streak** - 5 consecutive accepted proposals in `propose` mode trigger a one-line switch-to-`auto` recommendation.
-- 🌍 **12 languages** - README and CHANGELOG translated: ru, uk, kk, de, fr, es, ja, pl, tr, zh, zh-TW.
+- 🧭 **İlk sürüm** - Bir görev için agent skill'leri, MCP sunucuları ve eklentilerin capability güdümlü keşfi.
+- 🔍 **7 adımlı iş akışı** - Extract, Inventory, Match, Search, Vet, Decide, Record; başta TL;DR.
+- 🧩 **Üç sınıflı router** - skill (bilgi), MCP (veri erişimi), plugin (harness davranışı); her boşluk doğru registry kanalına yönlendirilir.
+- 📦 **Yerel envanter tekilleştirme** - proje + kullanıcı skill kökleri, donatılmış MCP araçları, eklentiler; herhangi bir aramadan önce taranır; karşılanmış capability'ler sıfır sorguya mal olur.
+- 🛡️ **Güvenlik okuması kapısı** - Talimat dosyalarının ve paketlenmiş script'lerin baştan sona incelemesi; ret nedeni kodları (`no-license`, `license`, `stale`, `archived`, `runtime`, `security`, `footprint`).
+- ⚙️ **Kurulum modlu `config.json`** - `auto` / `propose` / `manual`, arama bütçesi, lisans allowlist'i, aktivite penceresi, güvenlik okuması derinliği; düzenlemede JSON doğrulamalı proje düzeyinde geçersiz kılma.
+- 📝 **Provenance lock file** - `.agents/skills.lock.json`; her kurulum için kaynak, ref, lisans, tarih, amaç ve provenance.
+- 📈 **Öğrenme serisi** - `propose` modunda art arda 5 kabul edilen öneri, `auto`'ya geçiş için tek satırlık bir öneri tetikler.
+- 🌍 **12 dil** - README ve CHANGELOG çevrildi: ru, uk, kk, de, fr, es, ja, pl, tr, zh, zh-TW.

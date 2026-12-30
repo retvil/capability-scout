@@ -2,23 +2,23 @@
 
 [![Release](https://img.shields.io/github/v/release/retvil/capability-scout?sort=date)](https://github.com/retvil/capability-scout/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-capability--scout-blue)](../skills/capability-scout/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
-**Agent skill that finds, vets, and installs the right skills, MCP servers, and plugins for a task - with local inventory dedupe, a security read of every candidate, and provenance recording.**
+**Skill agenta, który znajduje, weryfikuje i instaluje właściwe umiejętności, serwery MCP i wtyczki dla zadania - z deduplikacją lokalnej inwentaryzacji, przeglądem bezpieczeństwa każdego kandydata i zapisem pochodzenia.**
 
 **[🇬🇧 English](../README.md)** | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Co robi
 
-- 🔍 **Capability extraction:** decomposes a task into 3-6 capability statements ("need to <verb> <object>"), not keywords - so search matches what the agent must *do*, not what it must *say*.
-- 📦 **Local inventory & dedupe:** scans project + user skill roots, equipped MCP tools, and plugins first. A capability already covered locally never costs a search.
-- 🧩 **Three tool classes, one router:** skills (knowledge/procedure), MCP servers (data/system access), plugins (harness behavior) - each gap is routed to the right channel.
-- 🛡️ **Security read:** every candidate's instruction files are read end to end and bundled scripts reviewed - a skill is an executable prompt-instruction, i.e. attack surface.
-- ⚙️ **Configurable install modes:** `auto` / `propose` / `manual` via `config.json`, with per-project override. Change it in natural language; the agent edits and JSON-validates.
-- 📝 **Provenance lock file:** every install recorded with source, ref (commit sha/tag), license, date, and the capability it covers - machine-readable, diff-friendly, reusable by the next run.
-- 📈 **Learning:** in `propose` mode, five consecutive accepted proposals trigger a one-line recommendation to switch to `auto`.
+- 🔍 **Ekstrakcja możliwości:** dekomponuje zadanie na 3-6 stwierdzeń możliwości ("need to <verb> <object>"), a nie słów kluczowych - więc wyszukiwanie dopasowuje to, co agent musi *robić*, a nie to, co musi *powiedzieć*.
+- 📦 **Lokalna inwentaryzacja i deduplikacja:** najpierw skanuje korzenie umiejętności projektu + użytkownika, wyposażone narzędzia MCP i wtyczki. Możliwość już pokryta lokalnie nigdy nie kosztuje wyszukiwania.
+- 🧩 **Trzy klasy narzędzi, jeden router:** umiejętności (wiedza/procedura), serwery MCP (dostęp do danych/systemu), wtyczki (zachowanie harnessa) - każda luka jest kierowana do właściwego kanału.
+- 🛡️ **Przegląd bezpieczeństwa:** pliki instrukcyjne każdego kandydata są czytane end to end, a dołączone skrypty przeglądane - umiejętność to wykonywalny plik instrukcji promptu, czyli powierzchnia ataku.
+- ⚙️ **Konfigurowalne tryby instalacji:** `auto` / `propose` / `manual` przez `config.json`, z nadpisaniem per projekt. Zmień naturalnym językiem; agent edytuje JSON i waliduje go parserem.
+- 📝 **Plik blokady pochodzenia:** każda instalacja zapisana ze źródłem, ref (commit sha/tag), licencją, datą i możliwością, której dotyczy - czytelny maszynowo, przyjazny dla diff, używany ponownie przy kolejnym uruchomieniu.
+- 📈 **Uczenie się:** w trybie `propose` pięć kolejnych zaakceptowanych propozycji wyzwala jednorzędkową rekomendację przełączenia na `auto`.
 
 ## 🚀 Jak używać
 
-Install the skill, then ask your agent:
+Zainstaluj skill, a potem zapytaj swojego agenta:
 
 ```
 "Find skills/tools/plugins for building a RAG pipeline"
@@ -27,31 +27,31 @@ Install the skill, then ask your agent:
 "Scout tooling coverage for this project"
 ```
 
-The agent will:
-1. Extract capabilities from the task.
-2. Inventory local skills, MCP tools, and plugins.
-3. Match - covered capabilities are done, zero searches.
-4. Search gaps only; skills.sh, GitHub, MCP registries, marketplaces.
-5. Vet: license, activity, runtime, security read.
-6. Decide per `install_mode` (HARD STOP in `propose`).
-7. Record everything in the lock file + report.
+Agent wykona:
+1. Wyekstrahuje możliwości z zadania.
+2. Sporządzi inwentarz lokalnych umiejętności, narzędzi MCP i wtyczek.
+3. Dopasuje - pokryte możliwości są gotowe, zero wyszukiwań.
+4. Prześuka rejestrów wyłącznie po luki (z budżetem).
+5. Zweryfikuje: licencja, aktywność, runtime, przegląd bezpieczeństwa.
+6. Podejmie decyzję zgodnie z `install_mode` (HARD STOP w `propose`).
+7. Zapisze wszystko w pliku blokady + raporcie.
 
 ## 🗺️ Przepływ pracy
 
-| Step | Name | What happens |
+| Krok | Nazwa | Co się dzieje |
 |---|---|---|
-| 0 | Config | load `config.json`, merge project override |
-| 1 | Extract | task -> 3-6 capability statements |
-| 2 | Inventory | project/user skill roots + MCP tools + plugins |
-| 3 | Match | capability -> installed tool (cheapest path wins) |
-| 4 | Search | gaps only; skills.sh, GitHub, MCP registries, marketplaces |
-| 5 | Vet | license / activity / runtime / security read |
-| 6 | Decide | use \| install (mode) \| write-custom \| nothing-fit |
-| 7 | Record | lock file append + gap report |
+| 0 | Konfiguracja | wczytanie `config.json`, scalenie nadpisania projektu |
+| 1 | Ekstrakcja | zadanie -> 3-6 stwierdzeń możliwości |
+| 2 | Inwentarz | korzenie umiejętności projekt/użytkownik + narzędzia MCP + wtyczki |
+| 3 | Dopasowanie | możliwość -> zainstalowane narzędzie (wygrywa najtańsza ścieżka) |
+| 4 | Wyszukiwanie | tylko luki; skills.sh, GitHub, rejestry MCP, marketplace'y |
+| 5 | Weryfikacja | licencja / aktywność / runtime / przegląd bezpieczeństwa |
+| 6 | Decyzja | use \| install (tryb) \| write-custom \| nothing-fit |
+| 7 | Zapis | dopisanie do pliku blokady + raport luk |
 
 ## ⚙️ Konfiguracja
 
-`skills/capability-scout/config.json` ships with the skill:
+`skills/capability-scout/config.json` dostarcza się razem ze skill:
 
 ```json
 {
@@ -64,88 +64,88 @@ The agent will:
 }
 ```
 
-| Key | Default | Meaning |
+| Klucz | Domyślnie | Znaczenie |
 |---|---|---|
-| `install_mode` | `propose` | `auto` = install after green vet; `propose` = report then wait; `manual` = report only |
-| `max_searches_per_capability` | `2` | search budget per gap |
-| `license_allowlist` | MIT/Apache/BSD | SPDX ids passing Gate 1 |
-| `activity_months` | `12` | max age of last commit |
-| `security_read` | `full` | `full` = line-level script review; `quick` = SKILL.md + listing |
-| `lock_file` | `.agents/skills.lock.json` | provenance record path |
+| `install_mode` | `propose` | `auto` = instalacja po zielonej weryfikacji; `propose` = raport, potem czekanie; `manual` = tylko raport |
+| `max_searches_per_capability` | `2` | budżet wyszukiwań na lukę |
+| `license_allowlist` | MIT/Apache/BSD | identyfikatory SPDX przechodzące Bramkę 1 |
+| `activity_months` | `12` | maks. wiek ostatniego commita |
+| `security_read` | `full` | `full` = przegląd skryptów na poziomie linii; `quick` = SKILL.md + listing |
+| `lock_file` | `.agents/skills.lock.json` | ścieżka zapisu pochodzenia |
 
-**Change a value:** say it ("switch scout to auto") - the agent edits the JSON, validates with a parser, and confirms. **Per-project override:** `<project>/.agents/scout.config.json` (partial keys OK; project > skill > built-in defaults).
+**Zmiana wartości:** powiedz słownie ("przełącz scout na auto") - agent edytuje JSON, waliduje parserem i potwierdza. **Nadpisanie per projekt:** `<project>/.agents/scout.config.json` (częściowe klucze OK; projekt > skill > wbudowane wartości domyślne).
 
 ## 🛡️ Kryteria weryfikacji
 
-The agent **rejects** candidates with:
+Agent **odrzuca** kandydatów, gdy:
 
-- 🚫 No LICENSE file anywhere
-- 🚫 License outside the allowlist (GPL/AGPL/custom included)
-- 🚫 Archived repo
-- 🚫 Runtime mismatch (wrong stack, implied global installs)
-- 🚫 Security red flags: `curl | sh`, baked-in secrets, exfiltration URLs, safety-rule overrides, scripts deleting outside the skill dir
-- 🚫 Stale + bundled scripts
+- 🚫 Brak pliku LICENSE nigdzie
+- 🚫 Licencja poza allowlistą (w tym GPL/AGPL/własna)
+- 🚫 Zarchiwizowane repo
+- 🚫 Niezgodność runtime (zły stack, sugerowane globalne instalacje)
+- 🚫 Czerwone flagi bezpieczeństwa: `curl | sh`, wplecione sekrety, URL-e do exfiltracji, nadpisywanie reguł bezpieczeństwa, skrypty usuwające pliki poza katalogiem skilla
+- 🚫 Zapomniany + dołączone skrypty
 
-The agent **inspects**:
+Agent **sprawdza**:
 
-- ✅ SKILL.md / manifest end to end (the security read)
-- ✅ Every bundled script, file by file
-- ✅ LICENSE file (not README badges)
-- ✅ Last commit + release cadence
-- ✅ MCP-specific: transport (local vs remote), secrets surface, tool-count bloat
+- ✅ SKILL.md / manifest end to end (przegląd bezpieczeństwa)
+- ✅ Każdy dołączony skrypt, plik po pliku
+- ✅ Plik LICENSE (nie badge'e w README)
+- ✅ Ostatni commit + częstotliwość wydań
+- ✅ Specyficzne dla MCP: transport (lokalny vs zdalny), powierzchnia sekretów, rozdmuch liczby narzędzi
 
-Full checklist: `skills/capability-scout/references/vetting.md`.
+Pełna checklista: `skills/capability-scout/references/vetting.md`.
 
 ## 📤 Format wyjścia
 
-Gap report (always):
+Raport luk (zawsze):
 
-| # | Capability | Class | Verdict | Source | License | Notes |
+| # | Możliwość | Klasa | Werdykt | Źródło | Licencja | Notatki |
 |---|---|---|---|---|---|---|
-| 1 | need JWT auth patterns | skill | covered | local: python-pro | - | matched in inventory |
-| 2 | need Redis guidance | skill | install | github.com/owner/repo | MIT | vet green; propose -> approved |
-| 3 | need DB access tool | mcp | write-custom | - | - | no vetted server fits |
+| 1 | need JWT auth patterns | skill | covered | local: python-pro | - | dopasowane w inwentarzu |
+| 2 | need Redis guidance | skill | install | github.com/owner/repo | MIT | weryfikacja zielona; propose -> zatwierdzone |
+| 3 | need DB access tool | mcp | write-custom | - | - | żaden zweryfikowany serwer nie pasuje |
 
-Plus an install record appended to the lock file: name, class, source, ref (commit sha/tag), license, date, purpose.
+Plus zapis instalacji dopisywany do pliku blokady: nazwa, klasa, źródło, ref (commit sha/tag), licencja, data, przeznaczenie.
 
 ## ❓ Często zadawane pytania
 
-**Q: How is this different from [find-skills](https://github.com/vercel-labs/skills) / [find-github-oss](https://github.com/retvil/find-github-oss)?**
-A: Those find *candidates*. Capability Scout adds the layers around them: capability extraction, local inventory dedupe, MCP/plugin routing, security read, install modes, and provenance. It delegates search to the same registries.
+**P: Na czym to różni się od [find-skills](https://github.com/vercel-labs/skills) / [find-github-oss](https://github.com/retvil/find-github-oss)?**
+O: One znajdują *kandydatów*. Capability Scout dokłada warstwy wokół nich: ekstrakcję możliwości, deduplikację lokalnego inwentarza, routing MCP/wtyczek, przegląd bezpieczeństwa, tryby instalacji i pochodzenie. Wyszukiwanie deleguje do tych samych rejestrów.
 
-**Q: Can I turn off the approval step?**
-A: Yes - `install_mode: "auto"` in `config.json`. Vet still runs; only the approval gate changes. `manual` disables installing entirely.
+**P: Czy mogę wyłączyć krok zatwierdzania?**
+O: Tak - `install_mode: "auto"` w `config.json`. Weryfikacja dalej działa; zmienia się tylko bramka zatwierdzenia. `manual` wyłącza instalowanie całkowicie.
 
-**Q: Does the skill work offline?**
-A: No. Inventory and match are offline; search needs GitHub, skills.sh, and MCP registries.
+**P: Czy skill działa offline?**
+O: Nie. Inwentarz i dopasowanie działają offline; wyszukiwanie wymaga GitHuba, skills.sh i rejestrów MCP.
 
-**Q: Can I customize the registries and catalogs?**
-A: Yes. Edit `skills/capability-scout/references/sources.md` (channels) and `config.json` (budget, license policy).
+**P: Czy mogę dostosować rejestry i katalogi?**
+O: Tak. Edytuj `skills/capability-scout/references/sources.md` (kanały) i `config.json` (budżet, polityka licencji).
 
-**Q: What if nothing fits?**
-A: Verdict `write-custom`: the agent proposes a custom skill/plugin scope, or `nothing-fit` when the gap is task-specific.
+**P: Co, gdy nic nie pasuje?**
+O: Werdykt `write-custom`: agent proponuje własny zakres skilla/wtyczki, albo `nothing-fit`, gdy luka jest specyficzna dla zadania.
 
 ## 📥 Instalacja
 
-Local to your project (recommended):
+Lokalnie w Twoim projekcie (zalecane):
 
 ```bash
 npx skills add retvil/capability-scout --skill capability-scout
 ```
 
-Or copy `skills/capability-scout/` into your project's skill root (`.agents/skills/`, `.claude/skills/`, or `.opencode/skills/`).
+Lub skopiuj `skills/capability-scout/` do korzenia umiejętności Twojego projektu (`.agents/skills/`, `.claude/skills/` albo `.opencode/skills/`).
 
 ## 🤝 Współpraca
 
-- Report bugs / feature requests via [GitHub Issues](https://github.com/retvil/capability-scout/issues)
-- Contribute translations to `docs/README.<lang>.md` and `docs/CHANGELOG.<lang>.md`
-- Suggest new registry channels or vetting gates
+- Zgłaszaj błędy / propozycje funkcji przez [GitHub Issues](https://github.com/retvil/capability-scout/issues)
+- Przekazuj tłumaczenia do `docs/README.<lang>.md` i `docs/CHANGELOG.<lang>.md`
+- Proponuj nowe kanały rejestrów lub bramki weryfikacji
 
 ## 👤 Autor & wsparcie
 
 **Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
 
-**Crypto:**
+**Krypto:**
 
 - ₿ BTC: `bc1qunld3rsp37qf5gg69aune50y0qqkd0eugg7j97`
 - 💎 TON: `UQDmvr4SKOxSION3Yky6aOgzAnCDXySPuAbG4EKJa5JUT7tC`
