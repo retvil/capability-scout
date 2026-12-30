@@ -1,10 +1,10 @@
 # 🧭 capability-scout
 
-[![Release](https://img.shields.io/github/v/release/retvil/capability-scout?sort=date)](https://github.com/retvil/capability-scout/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Skill](https://img.shields.io/badge/skill-capability--scout-blue)](skills/capability-scout/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](README.md)
+[![Release](https://img.shields.io/github/v/release/retvil/capability-scout?sort=date)](https://github.com/retvil/capability-scout/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-capability--scout-blue)](../skills/capability-scout/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
 **Agent-Skill, das für eine Aufgabe die passenden Skills, MCP-Server und Plugins findet, prüft und installiert – mit lokaler Inventar-Entdopplung, einer Sicherheitsanalyse jedes Kandidaten und der Protokollierung der Herkunft.**
 
-**[🇬🇧 English](README.md)** | [🇷🇺 Русский](docs/README.ru.md) | [🇺🇦 Українська](docs/README.uk.md) | [🇰🇿 Қазақша](docs/README.kk.md) | [🇩🇪 Deutsch](docs/README.de.md) | [🇫🇷 Français](docs/README.fr.md) | [🇪🇸 Español](docs/README.es.md) | [🇯🇵 日本語](docs/README.ja.md) | [🇵🇱 Polski](docs/README.pl.md) | [🇹🇷 Türkçe](docs/README.tr.md) | [🇨🇳 中文](docs/README.zh.md) | [🇹🇼 繁體中文](docs/README.zh-TW.md)
+**[🇬🇧 English](../README.md)** | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Was es tut
 
@@ -110,7 +110,7 @@ Zusätzlich ein Installations-Eintrag in der Lock-Datei: Name, Klasse, Quelle, R
 
 ## ❓ FAQ
 
-**F: Worin unterscheidet sich das von find-skills / find-github-oss?**
+**F: Worin unterscheidet sich das von [find-skills](https://github.com/vercel-labs/skills) / [find-github-oss](https://github.com/retvil/find-github-oss)?**
 A: Die finden *Kandidaten*. Capability Scout fügt die Schichten darum hinzu: Fähigkeits-Extraktion, lokales Inventar mit Entdopplung, MCP-/Plugin-Router, Sicherheitsanalyse, Installationsmodi und Herkunft. Die Suche wird an dieselben Register delegiert.
 
 **F: Kann ich den Approvalschritt abschalten?**

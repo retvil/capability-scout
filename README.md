@@ -110,7 +110,7 @@ Plus an install record appended to the lock file: name, class, source, ref (comm
 
 ## ❓ FAQ
 
-**Q: How is this different from find-skills / find-github-oss?**
+**Q: How is this different from [find-skills](https://github.com/vercel-labs/skills) / [find-github-oss](https://github.com/retvil/find-github-oss)?**
 A: Those find *candidates*. Capability Scout adds the layers around them: capability extraction, local inventory dedupe, MCP/plugin routing, security read, install modes, and provenance. It delegates search to the same registries.
 
 **Q: Can I turn off the approval step?**
